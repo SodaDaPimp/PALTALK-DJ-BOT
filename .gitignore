@@ -1,0 +1,9 @@
+# what building and running the bot leaves behind
+*.exe
+*.o
+*.obj
+*.exp
+*.lib
+logs/
+djbot_config.json
+djbot_requests.txt

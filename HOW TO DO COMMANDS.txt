@@ -1,0 +1,194 @@
+PALTALK DJ BOT - HOW TO DO COMMANDS
+Created by SodaDaPimp for harrypothed. Wakanda 4 ever.
+
+Every command is typed into the Paltalk room's chat, starting with !  -  for example  !np
+Capital letters don't matter (!NP, !Np and !np are the same). The bot answers in the room, starting with your
+name:   Bob: Now playing: 2Pac - California Love [4:26]
+
+
+HOW COMMANDS WORK
+  - Every command gets an answer in the room - also when you can't use it, so you always know why.
+  - The same command typed again within 5 seconds is only answered once (so nobody can flood the room).
+  - Too much text after a command makes it plain chat and the bot leaves it alone: more than 30 characters
+    after most commands, 200 after !request, 40 after !shoutout, !dot and !undot.
+  - The @ in front of a name is optional:  !dot @Bob  and  !dot Bob  do the same.
+  - When the bot is paused (the Bot: RUNNING / PAUSED button, or !dj pause), only admins are answered.
+    Everybody else gets "the DJ Bot is paused right now."
+
+
+WHO CAN USE WHAT
+  Everybody     the song commands and the requests (below).
+  VIPs          also the soundboard. VIPs are the names on the Room & VIPs page of the program.
+  Admins        everything, with no waiting and no limits. Admins are SodaDaPimp (who made the bot) and the
+                names on the Admins page of the program: type a name and press Enter (or Add), Remove takes one
+                off, Clear all (click it twice) empties the list, and Get admins from Admin Console adds every
+                admin of the room (open the room's Admin Console in Paltalk, on its Admins tab, first).
+
+
+FOR EVERYBODY - THE SONG
+
+  !np          (also !song and !nowplaying)
+      The song playing right now, in the same line the bot posts.
+        You:   !np
+        Bot:   Bob: Now playing: Kendrick Lamar - Not Like Us [4:34]
+      Nothing playing at the moment: "the last song played was Kendrick Lamar - Not Like Us (at 13:01)."
+      Nothing played yet at all: "nothing has played in VirtualDJ yet."
+
+  !last
+      The song before the one playing now.
+        Bot:   Bob: the song before this one was 2Pac - California Love (at 12:56).
+
+  !lastsongs   (also !played)
+      The last 5 songs, newest first.
+        Bot:   Bob: the last 5 songs: 1. Kendrick Lamar - Not Like Us, 2. 2Pac - California Love, 3. ...
+
+  !dj          (also !dj status)
+      How the bot is right now.
+        Bot:   Bob: posting every new song is ON, the bot is running, 2 requests in the queue.
+
+  !djhelp      (also !djcommands)
+      The list of commands, in one line.
+
+
+FOR EVERYBODY - SONG REQUESTS
+
+  !request Artist - Title      (also !req)
+      Asks the DJ for a song. It goes into the request queue.
+        You:   !request 2Pac - California Love
+        Bot:   Bob: got it - 2Pac - California Love is #3 in the queue (the DJ has it).
+      With VDJ Auto-Search on (Room & VIPs page), the bot looks the song up in VirtualDJ first and says
+      "(the DJ has it)" or "(it isn't in the DJ's library - the DJ may not have it)".
+      When a requested song comes on, it leaves the queue and the post says who asked for it:
+               Now playing: 2Pac - California Love [4:26] - requested by Bob
+      The rules (admins skip the first two):
+        - A song played in the last 45 minutes can't be asked for again:
+               "2Pac - California Love was played 12 minutes ago - ask for it again in 33 minutes."
+          (Replay cooldown on the Room & VIPs page; 0 = no cooldown.)
+        - Each person may have 2 requests waiting:
+               "you have 2 requests in the queue already (2 each). !cancelreq takes one back."
+          (Max reqs / person on the Room & VIPs page.)
+        - The same song can't wait twice: "2Pac - California Love is already in the queue (#1, Ann asked for it)."
+        - The song on right now: "2Pac - California Love is playing right now!"
+        - No song given: "say which song: !request Artist - Title"
+        - Requests switched off (Room & VIPs page): "requests are switched off right now."
+        - The queue is full (50 songs): "the request queue is full - ask again in a while."
+      The queue is kept in djbot_requests.txt, so it is still there after the bot restarts.
+
+  !requests    (also !queue)
+      The next 4 songs in the queue, and who asked for each.
+        Bot:   Bob: the request queue (6): 1. 2Pac - California Love (Ann), 2. Drake - Nonstop (Bob), ...
+
+  !myreq       (also !myrequests)
+      Your own requests and where they are in the queue.
+        Bot:   Bob: your requests: #2 Drake - Nonstop, #5 Future - Mask Off.
+
+  !cancelreq
+      Takes back your newest request.            Bot:   Bob: took back Future - Mask Off.
+  !cancelreq all
+      Takes back all of your requests.           Bot:   Bob: took back your 2 requests.
+
+
+FOR VIPS AND ADMINS - THE SOUNDBOARD
+  The soundboard plays VirtualDJ's sampler pads: pad 1 = airhorn, pad 2 = hype, pad 3 = rewind. The bot's own
+  three sounds are in the "sounds" folder next to it - drag each one onto its pad in VirtualDJ's Sampler panel.
+  VIPs share one gap of 15 seconds between sounds (VIP soundboard gap, Room & VIPs page); admins any time.
+
+  !airhorn
+      Plays pad 1.        Bot:   Bob hits the AIRHORN! BWAAP BWAAP BWAAAAP!
+
+  !hype        (also !djhype)
+      Plays pad 2.        Bot:   Bob brings the HYPE! Make some noise in here!
+      (!hype from somebody who isn't a VIP or an admin is left to the room's other bots.)
+
+  !rewind
+      Plays pad 3.        Bot:   REWIND! Bob says pull it up, selecta - run it back!
+
+  !shoutout name
+      Plays pad 1 and gives somebody a shoutout.
+        You:   !shoutout Ann
+        Bot:   Bob sends a SHOUTOUT to @Ann from the DJ booth!
+      Without a name it is a shoutout to yourself: "SHOUTOUT to @Bob from the DJ booth!"
+
+  What else it can say:
+      Not a VIP or an admin:   "only VIPs and admins can use the soundboard (!airhorn, !hype, !rewind, !shoutout)."
+      Too soon after a sound:  "the soundboard is cooling down - 9 more seconds."
+      VirtualDJ can't be reached: "the soundboard can't reach VirtualDJ right now (...)."
+
+  The VIP greeting: the first time a VIP types in the room (after the bot connects), the bot plays pad 1 and
+  posts the VIP greeting - "VIP IN THE BUILDING! Shoutout to @Ann!" - which you can change on the Room & VIPs
+  page ({user} is the VIP's name). Untick VIP Shoutouts there to turn it off.
+
+
+FOR ADMINS - THE DJ BOOTH
+
+  !autoload
+      Finds the top request in VirtualDJ and loads it onto the deck that isn't playing (never onto the deck the
+      room hears).
+        Bot:   Boss: loaded 2Pac - California Love onto deck 2 - Ann's request is up next.
+      Not in VirtualDJ: "2Pac - California Love (Ann's request) isn't in VirtualDJ - taken off the queue."
+      Both decks playing: "both decks are playing - load 2Pac - California Love once one of them stops."
+
+  !mixnow
+      VirtualDJ mixes from the deck that is playing over to the other deck (its own mix_now).
+        Bot:   Boss: mixing into 2Pac - California Love now (deck 2).
+      The other deck is empty: "deck 2 is empty - load a song first (!autoload loads the top request)."
+      Nothing playing: "nothing is playing to mix from."
+
+  !skipreq
+      Takes the top request off the queue.
+        Bot:   Boss: skipped 2Pac - California Love (Ann's request). Next up: Drake - Nonstop.
+
+  !clearreq
+      Empties the whole request queue.
+        Bot:   Boss: cleared the request queue (6 requests).
+
+  !announce
+      Posts the song playing now, right away.
+
+  !dj on   /   !dj off
+      Posting every new song on or off. (!np still works when it is off.)
+        Bot:   Boss: posting every new song is OFF (!np still works).
+
+  !dj pause   /   !dj resume
+      Pauses the whole bot: nothing is posted by itself and only admins are answered. !dj resume starts it again.
+        Bot:   Boss: the DJ Bot is paused - nothing is posted by itself and only admins are answered. !dj resume
+               starts it again.
+
+
+FOR ADMINS - DOTS
+
+  !dot @name
+      Dots somebody in the room (Paltalk's own Restrict).
+        You:   !dot @Troll_King
+        Bot:   Troll_King was dotted by Boss.
+
+  !undot @name
+      Takes the dot off again (Paltalk's Remove Restrictions).
+        Bot:   Troll_King's dot was taken off by Boss.
+
+  How it works: the bot right-clicks the name in Paltalk's user list and picks Restrict / Remove Restrictions,
+  the way you would. So the Paltalk account the bot runs on has to be an admin of the room.
+  Part of a name is enough when only one person in the room fits:  !dot @troll  finds Troll_King.
+  What else it can say:
+      No name:                  "!dot needs a name - for example !dot @name."
+      Nobody fits:              "zzz isn't in the room."
+      More than one fits:       "\"mike\" fits more than one person: Big_Mike, Mike22 or MikeyD. Type more of the name."
+      Already dotted / not:     "Troll_King was already dotted."   /   "Troll_King wasn't dotted."
+      An admin on the list:     "Ann is an admin - the DJ Bot won't dot an admin."
+                                (untick "Admins on the list can't be dotted" on the Admins page to allow it)
+      SodaDaPimp:               "SodaDaPimp made the DJ Bot - it won't dot them."
+      Paltalk didn't let it:    "Troll_King couldn't be dotted right now - try again in a few seconds. (The DJ Bot's
+                                Paltalk account has to be an admin in this room.)"
+      Not an admin:             "only the room's admins can use !dot."
+  If another bot already answers !dot in the same room, untick "Answer !dot @name and !undot @name"
+  on the Admins page, so the room doesn't get two answers. Then the DJ Bot leaves !dot and !undot alone.
+
+
+ALL COMMANDS AT A GLANCE
+  Everybody   !np (!song, !nowplaying)   !last   !lastsongs (!played)   !dj   !djhelp (!djcommands)
+              !request Artist - Title (!req)   !requests (!queue)   !myreq (!myrequests)   !cancelreq   !cancelreq all
+  VIPs        !airhorn   !hype (!djhype)   !rewind   !shoutout name
+  Admins      !autoload   !mixnow   !skipreq   !clearreq   !announce   !dj on   !dj off   !dj pause   !dj resume
+              !dot @name   !undot @name
+
+Created by SodaDaPimp for harrypothed. Wakanda 4 ever.

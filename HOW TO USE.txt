@@ -1,0 +1,147 @@
+PALTALK DJ BOT - Created by SodaDaPimp
+Created for harrypothed. Wakanda 4 ever.
+
+Posts the song VirtualDJ is playing into your Paltalk room, takes the room's song requests, plays the
+soundboard for VIPs, and finds, loads and mixes the requests in VirtualDJ for you.
+Every room command, with examples of what the bot answers: HOW TO DO COMMANDS.txt
+
+START
+  1. Double-click "PALTALK DJ BOT Created by SodaDaPimp.exe".
+  2. Click Install plugin (only once - or Update plugin after a new DJ Bot). Then close VirtualDJ and open it
+     again, so it finds the plugin. VirtualDJ Pro starts it by itself. The free VirtualDJ runs it only as an
+     effect, so if the button then says "Plugin: not running", do this in VirtualDJ:
+       a. LAYOUT (at the top) > ESSENTIALS. Each deck now shows the name of its effect (FLANGER).
+       b. Click the small arrow next to one deck's effect name. Click the arrow at the top of the list until
+          it says Full, then click DJBotNowPlaying.
+       c. LAYOUT > STARTER again if you like - the plugin keeps running.
+     As an effect it leaves the sound exactly as it is, switched on or off. If the button goes gold again
+     after VirtualDJ restarts, pick it again the same way.
+     The button turns green - "Plugin: working" - once the bot can see VirtualDJ's decks.
+  3. Open your room in Paltalk, pick it under the banner and click Connect.
+     The bot posts "DJ Bot Loaded: Created by SodaDaPimp", then the song the room hears right now.
+  4. Play music. Each new song goes into the room:   Now playing: Artist - Title [4:16]
+  5. For the soundboard, put your sounds on VirtualDJ's sampler pads: 1 = airhorn, 2 = hype, 3 = rewind.
+     The bot's own three are in the "sounds" folder next to it (airhorn.wav, hype.wav, rewind.wav): in VirtualDJ open
+     the Sampler panel (bottom right), find the sounds folder in the browser and drag each file onto its pad.
+     (They are on the pads of the bank "MY BANK" already.) Any sounds of your own work the same way.
+
+THE BUTTONS
+  Announce                posts the song the room hears right now (or the song on the card).
+  Bot: RUNNING / PAUSED   paused = nothing is posted by itself and only admins are answered in the room.
+  Auto-Post: ON / OFF     every new song is posted, or not (the room's admins: !dj on / !dj off).
+  Mix Now                 VirtualDJ mixes from the deck that is playing over to the other deck (that deck
+                          has to hold a song - Auto-Load Top Request puts one there).
+  Install plugin          puts the plugin into VirtualDJ (gold). After that it says:
+                            Restart VirtualDJ  - VirtualDJ finds the plugin when it starts
+                            Plugin: not running - VirtualDJ didn't start it: pick it as an effect (START, 2.)
+                            Plugin: working    - the bot sees the decks (green)
+                            Update plugin      - a newer DJ Bot has a newer plugin; click it, then restart VirtualDJ
+  _ (top right)           hides the window in the tray, by the clock. Double-click the DJ icon there to bring
+                          it back; right-click it for Restore, Announce Now Playing, Auto-Load Top Request,
+                          Mix Now, Pause / Resume Bot and Exit.
+  Window size             top right, 60% to 100%.
+
+THE PAGES
+  Requests       the request queue. The green one is next up. "in VDJ" / "not in VDJ" = whether VirtualDJ's
+                 search found it.
+                   Auto-Load Top Request  looks the oldest request up in VirtualDJ and loads the top song found
+                                          onto the deck that isn't playing - never onto the deck on air.
+                   Done / Remove          takes the request you picked off the queue.
+                   Clear All Queue        empties the queue (click it twice).
+                   Double-click a request puts it into VirtualDJ's search box.
+  Played         the songs played, newest at the top.
+  Settings       Banner format (the line it posts), Auto-Post Track, the gap between posts, VirtualDJ's
+                 History folder (Browse..., Find it, Open history).
+  Room & VIPs    which commands it answers, song requests on or off, VDJ Auto-Search, VIP Shoutouts,
+                 Max reqs / person (2), Replay cooldown (45 minutes), VIP soundboard gap (15 seconds), the
+                 VIPs and the VIP greeting.
+  Admins         the admin list: type a name and press Enter (or Add); click one and Remove; Clear all
+                 (click it twice) empties the whole list - SodaDaPimp stays an admin. Get admins from
+                 Admin Console adds every admin of the room - in Paltalk open the room's Admin Console on its
+                 Admins tab first. The list is saved straight away. Here too: !dot / !undot on or off, and
+                 whether admins on the list can be dotted.
+  How it works   all of this.
+
+REQUESTS
+  The room asks with  !request Artist - Title. With VDJ Auto-Search on, each request is looked up in
+  VirtualDJ's search box, and the answer says whether you have it. A song played in the last 45 minutes
+  can't be asked for again, the same song can't wait twice, and each person may have 2 requests waiting
+  (admins: no limits). The queue is kept in djbot_requests.txt - still there after a restart. When a requested
+  song comes on, it leaves the queue and the post says who asked for it:
+     Now playing: 2Pac - California Love [4:26] - requested by Bob
+
+IN THE ROOM - everybody
+  !np  (or !song)         the song playing now (or the last one played, with its time).
+  !last                   the song before it.
+  !lastsongs              the last 5 songs.
+  !request Artist - Title (or !req)   ask for a song.
+  !requests  (or !queue)  the next 4 requests.
+  !myreq                  your requests.
+  !cancelreq              takes back your newest request;  !cancelreq all  takes back all of yours.
+  !djhelp                 the commands.
+  !dj                     says how it is: posting on or off, running or paused, how many requests wait.
+
+IN THE ROOM - VIPs and admins (the soundboard: VirtualDJ's sampler pads)
+  !airhorn (pad 1)   !hype or !djhype (pad 2)   !rewind (pad 3)   !shoutout name (pad 1 and a shoutout line)
+  VIPs: once every 15 seconds between them all; admins any time. !hype from anybody else is left to the room's
+  other bots. A VIP's first line in the room (since Connect) gets the VIP greeting and pad 1.
+
+IN THE ROOM - admins (SodaDaPimp and the names on the Admins page)
+  !dot @name              dots somebody in the room (Paltalk's own Restrict).
+  !undot @name            takes the dot off again (Remove Restrictions).
+                          The Paltalk account the bot runs on has to be an admin of the room: the bot clicks the
+                          name in Paltalk's user list, like you would. A part of a name is enough when only one
+                          person fits (!dot @troll for Troll_King). Admins on the list can't be dotted (untick it
+                          on the Admins page to allow it); SodaDaPimp never. The room is told:
+                          "Troll_King was dotted by Boss."  If another bot already dots in the same room, untick
+                          "Answer !dot @name and !undot @name" so the room doesn't get two answers.
+  !autoload               the top request, found in VirtualDJ and loaded onto the deck that isn't playing.
+  !mixnow                 mix over to the other deck.
+  !skipreq                takes the top request off the queue.     !clearreq   empties the queue.
+  !announce               posts the song playing now.
+  !dj on / !dj off        posting every new song on or off.
+  !dj pause / !dj resume  the whole bot (paused: only admins are answered).
+  Every command gets an answer. The same command typed again within 5 seconds isn't answered twice.
+
+HOW IT KNOWS THE SONG
+  With the plugin (the right way): VirtualDJ runs the DJ Bot's plugin, DJBotNowPlaying.dll in
+  VirtualDJ's Plugins64\AutoStart and Plugins64\SoundEffect folders (the free VirtualDJ runs it only as a
+  deck's effect - see START). Twice a second it tells the bot what is on each deck and whether
+  the room hears it (the deck is playing with its volume up). A song is posted once the room has heard it
+  for 2 seconds. In a mix it is posted as soon as the old song is gone, or after 6 seconds if both keep
+  playing. Songs you only cue in your headphones, a slip of a second and quick scratches or teases over
+  the song playing are never posted.
+  The plugin does four things for the bot, and nothing else: look a song up in VirtualDJ's search, load the
+  top song found onto a deck that isn't playing, mix over (VirtualDJ's own mix_now), and play a sampler pad.
+  A request's words are only ever searched for - they can never become a VirtualDJ command.
+  Without the plugin: the bot reads VirtualDJ's history (AppData\Local\VirtualDJ\History). VirtualDJ
+  writes a song there only after it has played for a while, so posts come late; requests, the soundboard,
+  Auto-Load and Mix Now need the plugin.
+  Songs with tags are posted as Artist - Title. Without tags the file's name is used.
+  If VirtualDJ's folder is somewhere else, set its History folder on the Settings page (Browse... or Find it).
+
+THE LINE IT POSTS (Settings page: Banner format)
+  {song} (or %TRACK%) = Artist - Title,  {artist},  {title},  {length} = 4:16,  {time} = when it came on.
+  Two songs in a row are posted at least 15 seconds apart (a newer song replaces one that is waiting),
+  and the same song played again within 10 minutes isn't posted twice. Both numbers can be changed.
+
+BOLD LETTERS (Settings page: Bold)
+  Plain letters      Nothing in bold (the way it starts).
+  Bold labels        The label at the front of each post is bold, the rest stays in plain letters:
+                     "Now playing:", the name an answer is for ("Ann: ..."), "DJ Bot Loaded:",
+                     "REWIND!", the VIP greeting's first words, the name that was dotted.
+  Everything bold    Every post is bold all the way through. Paltalk drops a line that is bold all the
+                     way past about 110 letters, so a very long line gets just its label in bold.
+  Bold letters (or an emoji in the line) have to be typed into the room's own text box, so Paltalk comes
+  to the front for a moment for each post. Plain letters go in the background and never take the screen
+  away from VirtualDJ.
+
+OTHER BOTS IN THE ROOM
+  The DJ Bot only answers its own commands, so it can sit in the same room as other bots.
+
+FILES (next to the program)
+  djbot_config.json   your settings
+  djbot_requests.txt  the request queue
+  logs\djbot_log.txt  what it did
+  Start it with --watch to try it in a room without it posting anything (it writes "Watch only - would
+  post: ..." in its log instead).

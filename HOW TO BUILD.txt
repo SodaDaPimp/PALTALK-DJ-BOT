@@ -1,0 +1,33 @@
+PALTALK DJ BOT - how to build it
+Created by SodaDaPimp for harrypothed. Wakanda 4 ever.
+
+  1. Install MinGW-w64 g++ (WinLibs, UCRT, 64-bit), and Visual Studio 2022 with C++ for the VirtualDJ plugin.
+  2. vdjplugin\build_plugin.bat builds the VirtualDJ plugin (djbot\DJBotNowPlaying.dll) with Visual C++ - the compiler
+     VirtualDJ is built with, so the plugin's class matches VirtualDJ's exactly. vdjplugin\test_plugin.bat tries it in a
+     stand-in VirtualDJ (test_host.cpp) - as an AutoStart plugin and as a sound effect. vdjPlugin8.h and vdjDsp8.h are
+     VirtualDJ's own SDK headers (virtualdj.com, VirtualDJ8_SDK_20211003.zip).
+  3. Double-click "Build DJ Bot.bat". It builds "PALTALK DJ BOT Created by SodaDaPimp.exe" next to itself, with the plugin
+     inside it (its Install plugin button writes it into VirtualDJ's Plugins64\AutoStart and Plugins64\SoundEffect).
+  Build the plugin first (2.), so the program carries the newest plugin (1.2). djbot\DJBotNowPlaying.dll comes already
+  built, so without Visual Studio you can skip 2. and go straight to 3.
+  The banner and icon are already in djbot\. The banner is drawn from djbot\djbot_flag.jpg (the WAKANDA flag with the panther
+  badge, on black): the flag runs across the whole width (its stripes carried on with the picture's own worn stripes, the
+  badge in the middle as drawn), WAKANDA under it on black; nothing stretched. The icon is the panther emblem from
+  djbot\djbot_art.jpg (the DJ picture). To draw them again:
+  python djbot\make_banner.py (needs Pillow).
+  The soundboard sounds (sounds\airhorn.wav, hype.wav, rewind.wav) are made from scratch by python djbot\make_sounds.py
+  (needs numpy) - nobody else's recordings. Copy the sounds folder next to the program.
+
+  The tests:  g++ -specs=specs_nodm.txt -std=c++17 -O1 -Wall -Ipaltalk -Idjbot -static -o t_dj.exe djbot/test_djbot.cpp djbot/dj_core.cpp paltalk/util.cpp
+              then run t_dj.exe
+
+FOLDERS
+  djbot\   the DJ Bot: dj_core (what to post, the room commands, the request queue, the soundboard, the orders to the plugin),
+           dj_main_win (the window, the tray icon), test_djbot, the banner, icon, manifest and resources.
+  vdjplugin\  the VirtualDJ plugin (djbot_vdj.cpp): writes what is on each deck into djbot_nowplaying.txt in VirtualDJ's folder,
+              and carries out the bot's orders from djbot_orders.txt - search, load onto a deck that isn't playing, mix_now,
+              sampler pad - answering in djbot_nowplaying.txt (r= lines). It builds every VirtualDJ command itself.
+  paltalk\  the DJ Bot's link to Paltalk: finds your open rooms, posts in the room, reads the chat for the bot's commands
+           (also whispered ones) and clicks Restrict / Remove Restrictions for !dot / !undot. paltalk.cpp is the room,
+           parse.cpp reads chat lines, winapi_win.cpp and ui_win.cpp are the Windows side, menupic.cpp reads the
+           right-click menu's first entry from its picture.
